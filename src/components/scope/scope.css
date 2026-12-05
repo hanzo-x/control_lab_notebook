@@ -1,0 +1,132 @@
+.cln-scope {
+  background: var(--cln-bg);
+  color: var(--cln-text);
+  border: 1px solid var(--cln-border);
+  border-radius: 0.75rem;
+  font: 13px/1.5 var(--cln-font);
+  min-width: 0;
+  overflow: hidden;
+}
+.cln-scope *,
+.cln-scope *::before,
+.cln-scope *::after { box-sizing: border-box; }
+.cln-scope__controls {
+  padding: 0.75rem 0.75rem 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.cln-scope__tools,
+.cln-scope__legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.cln-scope[data-preset="report"] .cln-scope__legend {
+  justify-self: end;
+  border: 1px solid var(--cln-border);
+  border-radius: 0;
+  padding: 0.2rem;
+}
+.cln-scope button {
+  font: inherit;
+  color: inherit;
+  background: var(--cln-bg);
+  border: 1px solid var(--cln-border);
+  border-radius: 0.35rem;
+  min-height: 27px;
+  padding: 0.18rem 0.54rem;
+  cursor: pointer;
+}
+.cln-scope button[aria-pressed="true"] { border-color: var(--cln-accent); }
+.cln-scope__tools button[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
+.cln-scope button[disabled] { cursor: default; }
+.cln-scope__legend button { display: inline-flex; align-items: center; gap: 0.38rem; }
+.cln-scope__legend button[aria-pressed="false"] .cln-scope__swatch { opacity: 0.45; }
+.cln-scope__legend button[aria-pressed="false"] { text-decoration: line-through; }
+.cln-scope__legend-key { display: inline-flex; align-items: center; gap: 0.3rem; margin-inline: 0.3rem; }
+.cln-scope__swatch { display: inline-block; height: 3px; width: 22px; flex-shrink: 0; }
+.cln-scope button:focus-visible,
+.cln-scope__handle:focus-visible,
+.cln-scope__layer:focus-visible,
+.cln-scope__table-scroll:focus-visible {
+  outline: 2px solid var(--cln-accent);
+  outline-offset: 2px;
+}
+.cln-scope__help { margin: 0.55rem 0.75rem 0; font-size: 12px; }
+.cln-scope__panel + .cln-scope__panel { border-top: 1px solid var(--cln-border); }
+.cln-scope__surface {
+  position: relative;
+  min-width: 0;
+  height: clamp(220px, 30vw, 340px);
+  container-type: inline-size;
+}
+.cln-scope__canvas { position: absolute; inset: 0; }
+.cln-scope__layer {
+  position: absolute;
+  inset: 22px 19px 55px 88px;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+@container (width < 450px) {
+  .cln-scope__layer { inset-inline: 66px 12px; }
+}
+.cln-scope__layer[data-tool="pan"] { cursor: grab; }
+.cln-scope__layer[data-tool="pan"]:active { cursor: grabbing; }
+.cln-scope__selection {
+  position: absolute;
+  border: 1px solid var(--cln-accent);
+  background: var(--cln-band);
+  pointer-events: none;
+}
+.cln-scope__cursor {
+  position: absolute;
+  inset-block: 0;
+  border-left: 1px solid var(--cln-accent);
+  pointer-events: none;
+}
+.cln-scope__cursor[data-index="1"] { border-left-style: dashed; }
+.cln-scope__cursor[data-inside="false"] { border-color: transparent; }
+.cln-scope__handle {
+  pointer-events: auto;
+  position: absolute;
+  left: -12px;
+  top: -2px;
+  width: 24px;
+  height: 23px;
+  border: 1px solid var(--cln-accent);
+  border-radius: 4px;
+  color: var(--cln-text);
+  background: var(--cln-bg);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  cursor: ew-resize;
+}
+.cln-scope__cursor[data-index="1"] .cln-scope__handle { top: 25px; border-style: dashed; }
+.cln-scope__empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 0.7rem;
+  margin: 0;
+  pointer-events: none;
+}
+.cln-scope__readout {
+  padding: 0 0.75rem 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.cln-scope__readout p { margin: 0; font-weight: 700; }
+.cln-scope__table-section { border-top: 1px solid var(--cln-border); padding: 0.7rem; }
+.cln-scope__table-scroll { overflow: auto; max-height: 20rem; margin-top: 0.5rem; }
+.cln-scope table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.cln-scope caption { text-align: left; font-weight: 700; padding-block: 0.3rem; }
+.cln-scope th,
+.cln-scope td { padding: 0.35rem 0.5rem; text-align: left; border-bottom: 1px solid var(--cln-border); }
