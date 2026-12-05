@@ -1,0 +1,166 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: light;
+  --background: #f6f8f9;
+  --foreground: #1c2a30;
+  --card: #ffffff;
+  --card-foreground: #1c2a30;
+  --popover: #ffffff;
+  --popover-foreground: #1c2a30;
+  --primary: #00695f;
+  --primary-foreground: #ffffff;
+  --secondary: #e4ecee;
+  --secondary-foreground: #1c2a30;
+  --muted: #edf2f3;
+  --muted-foreground: #51636b;
+  --accent: #dff1ef;
+  --accent-foreground: #0b3b37;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --warning: #fff4e0;
+  --warning-foreground: #8a4b00;
+  --success: #e3f6ec;
+  --success-foreground: #0b5a33;
+  --border: #d5dfe2;
+  --input: #73868e;
+  --ring: #007d76;
+  --radius: 0.625rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0f1a1f;
+  --foreground: #e6eef0;
+  --card: #16252b;
+  --card-foreground: #e6eef0;
+  --popover: #16252b;
+  --popover-foreground: #e6eef0;
+  --primary: #3cc4bb;
+  --primary-foreground: #0f1a1f;
+  --secondary: #223339;
+  --secondary-foreground: #e6eef0;
+  --muted: #1b2b31;
+  --muted-foreground: #9db0b8;
+  --accent: #12403d;
+  --accent-foreground: #d9f5f2;
+  --destructive: #f97066;
+  --destructive-foreground: #0f1a1f;
+  --warning: #3a2a0c;
+  --warning-foreground: #fdb022;
+  --success: #0f3322;
+  --success-foreground: #6ce9a6;
+  --border: #2b3d44;
+  --input: #7f949c;
+  --ring: #3cc4bb;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: ui-sans-serif, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 0.75rem;
+  top: -4rem;
+  z-index: 100;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  padding: 0.5rem 0.9rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+.sr-only-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body > header,
+  .no-print {
+    display: none !important;
+  }
+
+  details:not([open]) {
+    display: none;
+  }
+}
