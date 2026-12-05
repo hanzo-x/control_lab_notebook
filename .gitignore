@@ -1,0 +1,31 @@
+# phụ thuộc
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# Prisma (mã sinh tự động, tạo lại bằng `npx prisma generate`)
+src/generated/
+
+# bí mật và biến môi trường
+.env
+.env.*
+!.env.example
+
+# kiểm thử
+coverage/
+playwright-report/
+test-results/
+.playwright/
+
+# vận hành
+.vercel/
+npm-debug.log*
+.DS_Store
+Thumbs.db
