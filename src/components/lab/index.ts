@@ -1,0 +1,18 @@
+export { BodePlot } from '@/components/lab/BodePlot';
+export type { BodeMargins, BodeSeries } from '@/components/lab/BodePlot';
+export { ColumnMappingForm } from '@/components/lab/ColumnMappingForm';
+export { ConvergenceCurve } from '@/components/lab/ConvergenceCurve';
+export { downloadBlobs, exportFigureSet } from '@/components/lab/exportFigureSet';
+export type { FigureFile, FigureJoint, FigureRun } from '@/components/lab/exportFigureSet';
+export { JointHeatmap } from '@/components/lab/JointHeatmap';
+export { JointSmallMultiples } from '@/components/lab/JointSmallMultiples';
+export type { JointPreview } from '@/components/lab/JointSmallMultiples';
+export { MetricsTable } from '@/components/lab/MetricsTable';
+export type { MetricFlag, MetricRow } from '@/components/lab/MetricsTable';
+export { PoleZeroMap } from '@/components/lab/PoleZeroMap';
+export { QualityReportView } from '@/components/lab/QualityReportView';
+export { RunPicker } from '@/components/lab/RunPicker';
+export { ScatterViewer } from '@/components/lab/ScatterViewer';
+export type { RunPoint } from '@/components/lab/ScatterViewer';
+export { UploadDropzone } from '@/components/lab/UploadDropzone';
+export { ViewerToolbar } from '@/components/lab/ViewerToolbar';
