@@ -8,7 +8,6 @@ export default defineConfig({
   test: {
     include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts'],
     exclude: ['node_modules/**', 'e2e/**', '.next/**'],
-    // Các test giao diện khai báo jsdom ở dòng đầu file; test còn lại chạy trong Node.
     environment: 'node',
     testTimeout: 20000,
   },

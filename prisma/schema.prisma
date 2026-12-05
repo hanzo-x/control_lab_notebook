@@ -1,6 +1,3 @@
-// Lược đồ cơ sở dữ liệu của Control Lab Notebook (Prisma ORM 7 + PostgreSQL).
-// Địa chỉ cơ sở dữ liệu nằm trong prisma.config.ts, không nằm ở đây.
-
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -25,8 +22,6 @@ enum RunStatus {
   APPROVED
   FLAGGED
 }
-
-// ---------- Bảng của Better Auth (đăng nhập) ----------
 
 model User {
   id            String   @id
@@ -95,9 +90,6 @@ model Verification {
   @@map("verification")
 }
 
-// ---------- Bảng của ứng dụng ----------
-
-// Một nhóm sinh viên. `code` là mã mời để bạn cùng lớp tham gia.
 model Group {
   id        String   @id @default(cuid())
   name      String
@@ -110,7 +102,6 @@ model Group {
   @@map("lab_group")
 }
 
-// Quan hệ nhiều-nhiều giữa người dùng và nhóm.
 model GroupMember {
   id        String   @id @default(cuid())
   userId    String
@@ -125,7 +116,6 @@ model GroupMember {
   @@map("group_member")
 }
 
-// Một bài thí nghiệm do giảng viên tạo. `schema` là TaskSchema (các cột cần có).
 model LabTask {
   id          String       @id @default(cuid())
   title       String
@@ -142,7 +132,6 @@ model LabTask {
   @@map("lab_task")
 }
 
-// Một lần chạy thí nghiệm (Run). Tín hiệu đã giảm điểm vẽ, chỉ số tính trên dữ liệu đầy đủ.
 model Run {
   id         String       @id @default(cuid())
   label      String
@@ -179,7 +168,6 @@ model Tag {
   @@map("tag")
 }
 
-// Quan hệ nhiều-nhiều giữa Run và thẻ.
 model RunTag {
   runId String
   tagId String
@@ -191,7 +179,6 @@ model RunTag {
   @@map("run_tag")
 }
 
-// Bình luận trên một Run, có thể gắn vào một mốc thời gian của đồ thị.
 model Comment {
   id        String   @id @default(cuid())
   runId     String

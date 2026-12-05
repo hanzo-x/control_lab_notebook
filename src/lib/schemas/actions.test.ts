@@ -1,0 +1,31 @@
+import { describe, it, expect } from 'vitest';
+import { createTaskSchema, createGroupSchema, joinGroupSchema, uploadRunSchema, reviewRunSchema, commentSchema, flattenActionError } from '@/lib/schemas/actions';
+
+const task = { title: 'Bài đo', mode: 'STEP', schema: { mode: 'STEP', columns: [{ role: 'time', required: true }, { role: 'y', required: true }] } };
+const upload = { label: 'Lần 1', taskId: 'task-1', mapping: { time: 't', y: 'y' }, timeScale: 0.001 };
+describe('Server Action schemas', () => {
+  it('bài hợp lệ', () => expect(createTaskSchema.safeParse(task).success).toBe(true));
+  it('thiếu tiêu đề', () => expect(createTaskSchema.safeParse({ ...task, title: undefined }).success).toBe(false));
+  it('tiêu đề toàn khoảng trắng', () => expect(createTaskSchema.safeParse({ ...task, title: '   ' }).success).toBe(false));
+  it('tiêu đề quá dài', () => expect(createTaskSchema.safeParse({ ...task, title: 'a'.repeat(121) }).success).toBe(false));
+  it('mô tả quá dài', () => expect(createTaskSchema.safeParse({ ...task, description: 'a'.repeat(2001) }).success).toBe(false));
+  it('mode lệch', () => expect(createTaskSchema.safeParse({ ...task, mode: 'TRACKING' }).success).toBe(false));
+  it('cột thời gian thiếu', () => expect(createTaskSchema.safeParse({ ...task, schema: { ...task.schema, columns: [{ role: 'y', required: true }] } }).success).toBe(false));
+  it('cột trùng', () => expect(createTaskSchema.safeParse({ ...task, schema: { ...task.schema, columns: [...task.schema.columns, task.schema.columns[0]] } }).success).toBe(false));
+  it('nhóm hợp lệ', () => expect(createGroupSchema.safeParse({ name: 'Nhóm 1' }).success).toBe(true));
+  it('nhóm rỗng', () => expect(createGroupSchema.safeParse({ name: ' ' }).success).toBe(false));
+  it('mã nhóm hợp lệ', () => expect(joinGroupSchema.safeParse({ code: 'ABC123' }).success).toBe(true));
+  it('mã nhóm sai kiểu', () => expect(joinGroupSchema.safeParse({ code: 123 }).success).toBe(false));
+  it('upload hợp lệ', () => expect(uploadRunSchema.safeParse(upload).success).toBe(true));
+  it('upload thiếu taskId', () => expect(uploadRunSchema.safeParse({ ...upload, taskId: undefined }).success).toBe(false));
+  it('upload label quá dài', () => expect(uploadRunSchema.safeParse({ ...upload, label: 'x'.repeat(81) }).success).toBe(false));
+  it('timeScale sai', () => expect(uploadRunSchema.safeParse({ ...upload, timeScale: 10 }).success).toBe(false));
+  it('mapping sai kiểu', () => expect(uploadRunSchema.safeParse({ ...upload, mapping: { y: 4 } }).success).toBe(false));
+  it('duyệt hợp lệ', () => expect(reviewRunSchema.safeParse({ status: 'APPROVED' }).success).toBe(true));
+  it('trạng thái sai', () => expect(reviewRunSchema.safeParse({ status: 'PENDING' }).success).toBe(false));
+  it('note quá dài', () => expect(reviewRunSchema.safeParse({ status: 'FLAGGED', note: 'x'.repeat(501) }).success).toBe(false));
+  it('comment hợp lệ', () => expect(commentSchema.safeParse({ body: 'Tốt', tAnchor: 0 }).success).toBe(true));
+  it('comment quá dài', () => expect(commentSchema.safeParse({ body: 'x'.repeat(1001) }).success).toBe(false));
+  it('comment rỗng và flatten lỗi', () => { const r = commentSchema.safeParse({ body: '  ' }); expect(r.success).toBe(false); if (!r.success) expect(Boolean(flattenActionError(r.error).fieldErrors.body?.length)).toBe(true); });
+  it('mốc âm hoặc vô hạn', () => { for (const tAnchor of [-1, Infinity, NaN]) expect(commentSchema.safeParse({ body: 'Tốt', tAnchor }).success).toBe(false); });
+});
