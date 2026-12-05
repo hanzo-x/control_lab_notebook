@@ -1,0 +1,208 @@
+// Lược đồ cơ sở dữ liệu của Control Lab Notebook (Prisma ORM 7 + PostgreSQL).
+// Địa chỉ cơ sở dữ liệu nằm trong prisma.config.ts, không nằm ở đây.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  STUDENT
+  INSTRUCTOR
+}
+
+enum AnalysisMode {
+  STEP
+  TRACKING
+}
+
+enum RunStatus {
+  PENDING
+  APPROVED
+  FLAGGED
+}
+
+// ---------- Bảng của Better Auth (đăng nhập) ----------
+
+model User {
+  id            String   @id
+  name          String
+  email         String   @unique
+  emailVerified Boolean  @default(false)
+  image         String?
+  role          Role     @default(STUDENT)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  sessions    Session[]
+  accounts    Account[]
+  memberships GroupMember[]
+  tasks       LabTask[]
+  runs        Run[]
+  comments    Comment[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+// ---------- Bảng của ứng dụng ----------
+
+// Một nhóm sinh viên. `code` là mã mời để bạn cùng lớp tham gia.
+model Group {
+  id        String   @id @default(cuid())
+  name      String
+  code      String   @unique
+  createdAt DateTime @default(now())
+
+  members GroupMember[]
+  runs    Run[]
+
+  @@map("lab_group")
+}
+
+// Quan hệ nhiều-nhiều giữa người dùng và nhóm.
+model GroupMember {
+  id        String   @id @default(cuid())
+  userId    String
+  groupId   String
+  createdAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, groupId])
+  @@index([groupId])
+  @@map("group_member")
+}
+
+// Một bài thí nghiệm do giảng viên tạo. `schema` là TaskSchema (các cột cần có).
+model LabTask {
+  id          String       @id @default(cuid())
+  title       String
+  description String?
+  mode        AnalysisMode
+  schema      Json
+  createdById String
+  createdAt   DateTime     @default(now())
+
+  createdBy User  @relation(fields: [createdById], references: [id])
+  runs      Run[]
+
+  @@index([createdAt])
+  @@map("lab_task")
+}
+
+// Một lần chạy thí nghiệm (Run). Tín hiệu đã giảm điểm vẽ, chỉ số tính trên dữ liệu đầy đủ.
+model Run {
+  id         String       @id @default(cuid())
+  label      String
+  mode       AnalysisMode
+  status     RunStatus    @default(PENDING)
+  reviewNote String?
+  fullLength Int
+  series     Json
+  metrics    Json
+  quality    Json
+  params     Json
+  labTaskId  String
+  groupId    String
+  authorId   String
+  createdAt  DateTime     @default(now())
+
+  labTask  LabTask   @relation(fields: [labTaskId], references: [id], onDelete: Cascade)
+  group    Group     @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  author   User      @relation(fields: [authorId], references: [id])
+  tags     RunTag[]
+  comments Comment[]
+
+  @@index([labTaskId, groupId])
+  @@index([authorId])
+  @@map("run")
+}
+
+model Tag {
+  id   String @id @default(cuid())
+  name String @unique
+
+  runs RunTag[]
+
+  @@map("tag")
+}
+
+// Quan hệ nhiều-nhiều giữa Run và thẻ.
+model RunTag {
+  runId String
+  tagId String
+
+  run Run @relation(fields: [runId], references: [id], onDelete: Cascade)
+  tag Tag @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([runId, tagId])
+  @@map("run_tag")
+}
+
+// Bình luận trên một Run, có thể gắn vào một mốc thời gian của đồ thị.
+model Comment {
+  id        String   @id @default(cuid())
+  runId     String
+  authorId  String
+  body      String
+  tAnchor   Float?
+  createdAt DateTime @default(now())
+
+  run    Run  @relation(fields: [runId], references: [id], onDelete: Cascade)
+  author User @relation(fields: [authorId], references: [id])
+
+  @@index([runId])
+  @@map("comment")
+}
