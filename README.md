@@ -10,7 +10,7 @@
 4. **So sánh các Run** của cùng một bài, trong đó nhóm khác được **ẩn danh**.
 5. **Đánh dấu nhóm có số liệu lệch xa** so với cả lớp để giảng viên xem lại.
 
-> Sinh viên thực hiện: `[CẦN ĐIỀN: họ tên, MSSV, lớp]` · Mã nguồn: `[CẦN ĐIỀN: địa chỉ GitHub]` · Bản triển khai: `[CẦN ĐIỀN: địa chỉ Vercel]`
+> Sinh viên thực hiện: Thái Thiên Duy (23130115), Phạm Hoàng Hải (23130120), Nguyễn Võ Hoàng Phúc (23130203), Nguyễn Trần Khánh Duy (23130114) · Lớp 23VLTH · Mã nguồn: https://github.com/hanzo-x/control_lab_notebook · Bản triển khai: https://control-lab-notebook.vercel.app
 
 ## Ảnh chụp màn hình
 
@@ -172,11 +172,11 @@ Kịch bản E2E và ánh xạ sang 15 kịch bản của đề ở [docs/test/e
 
 ### CI
 
-`.github/workflows/ci.yml` có 2 việc: **check** (kiểu, lint, Vitest, build) và **e2e** (PostgreSQL 16, migrate, seed, build, Playwright). *Chưa được chạy trên GitHub thật.*
+`.github/workflows/ci.yml` có 2 việc: **check** (kiểu, lint, Vitest, build) và **e2e** (PostgreSQL 16, migrate, seed, build, Playwright). *Đã chạy trên GitHub Actions, kết quả xem ở tab Actions của repo.*
 
 ## Triển khai (Vercel + Neon)
 
-*Các bước này chưa được thử trong môi trường làm việc.*
+*Các bước 1 đến 4 đã được làm trên Neon và Vercel thật ngày 06/12/2026, bản chạy ở địa chỉ đầu tệp. Bước 5 (đo Lighthouse trên địa chỉ thật) chưa làm.*
 
 1. Tạo project trên [Neon](https://neon.tech), sao chép chuỗi kết nối vào `DATABASE_URL`.
 2. Từ máy bạn: `npm run db:deploy` rồi `npm run db:seed` (nhớ đặt `SEED_PASSWORD` riêng nếu công khai).
@@ -213,7 +213,7 @@ Các quy ước chi tiết và quyết định cần chủ dự án xác nhận 
 
 ## Giới hạn đã biết
 
-- Chưa chạy trên **Node 24**, **Neon**, **Vercel**, **GitHub Actions** và **GitHub OAuth**.
+- Chưa chạy với **GitHub OAuth**. Neon, Vercel và GitHub Actions đã chạy thật (06/12/2026); Vercel đặt Node.js **24.x** trong Settings.
 - Chưa thử bằng **trình đọc màn hình thật**; chưa thử bàn phím từng trang bằng tay.
 - File migration SQL được viết tay theo mẫu Prisma. Trước khi nộp, nên chạy `npx prisma migrate dev` trên CSDL trống để chắc là không báo lệch (drift).
 - Mỗi bài chỉ phân tích **một khớp** (một cột `y`). Phần sáu khớp (`src/lib/csv/joints.ts`, `src/lib/pipeline/processJoints.ts`) có sẵn và có test nhưng chưa nối vào trang.
