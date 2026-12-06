@@ -62,10 +62,31 @@ Một lần đo hiệu năng đã bị loại vì sai điều kiện: máy chủ
 
 Chưa đo bằng Lighthouse: trạng thái *sau khi tương tác* (ví dụ bước xem trước của trang nộp Run, thông báo lỗi). Các trạng thái này cần thử bằng tay ở mục trên.
 
-| Trang | Mục tiêu | Accessibility | Performance | Báo cáo |
-| --- | --- | --- | --- | --- |
-| Bản triển khai, W1 · Bài thí nghiệm | ≥ 90 / ≥ 80 | [CẦN ĐIỀN] | [CẦN ĐIỀN] | [CẦN ĐIỀN: URL trang và báo cáo] |
-| Bản triển khai, W2 · Chi tiết Run | ≥ 90 / ≥ 80 | [CẦN ĐIỀN] | [CẦN ĐIỀN] | [CẦN ĐIỀN: URL trang và báo cáo] |
-| Bản triển khai, W3 · So sánh | ≥ 90 / ≥ 80 | [CẦN ĐIỀN] | [CẦN ĐIỀN] | [CẦN ĐIỀN: URL trang và báo cáo] |
+### Kết quả đo trên bản triển khai (06/12/2026)
 
-[CẦN ĐIỀN: ngày đo trên bản triển khai, thiết bị và phiên bản Chrome/Lighthouse bạn dùng.]
+Công cụ: Lighthouse 13.5.0 trong Chrome DevTools (Chrome 158), chế độ Navigation, thiết bị Desktop, giảm tốc kiểu mô phỏng. Địa chỉ đo: `https://control-lab-notebook.vercel.app` (Vercel và Neon thật), đăng nhập `sv1@example.com`, dữ liệu demo. Đo từ 15:52 đến 16:04 (giờ Việt Nam). Mỗi trang lưu một báo cáo trong thư mục [lighthouse-2026-12-06](lighthouse-2026-12-06/).
+
+Ba màn hình chính trong đề xuất M1 (mục tiêu: Accessibility ≥ 90 và Performance ≥ 80):
+
+| Màn hình (wireframe M1) | Trang đã đo | Accessibility | Performance | Best Practices | SEO | Báo cáo |
+| --- | --- | --- | --- | --- | --- | --- |
+| Tải CSV và xem trước | `/tasks/cmx8si7hc000huowov8tnojq8/upload` | 100 | **100** | 100 | 66 | [06-tai-csv.html](lighthouse-2026-12-06/06-tai-csv.html) |
+| Chi tiết Run | `/runs/cmx8si9vh0011uowoor4okpvu` | 100 | **99** | 100 | 66 | [05-chi-tiet-run.html](lighthouse-2026-12-06/05-chi-tiet-run.html) |
+| Tổng quan lớp | `/tasks/cmx8si7hc000huowov8tnojq8` | 100 | **95** | 100 | 66 | [04-tong-quan-lop.html](lighthouse-2026-12-06/04-tong-quan-lop.html) |
+
+Đo thêm:
+
+| Trang | Accessibility | Performance | Best Practices | SEO | Báo cáo |
+| --- | --- | --- | --- | --- | --- |
+| Trang chủ `/` | 100 | 100 | 100 | 100 | [01-trang-chu.html](lighthouse-2026-12-06/01-trang-chu.html) |
+| Đăng nhập `/login` | 100 | 100 | 100 | 100 | [02-dang-nhap.html](lighthouse-2026-12-06/02-dang-nhap.html) |
+| Danh sách bài `/tasks` | 100 | 93 | 100 | 66 | [03-danh-sach-bai.html](lighthouse-2026-12-06/03-danh-sach-bai.html) |
+
+Ghi chú để đọc đúng kết quả:
+
+- Cả ba màn hình chính đạt mục tiêu. Cả sáu báo cáo không có lỗi console và không có cảnh báo khi chạy.
+- Điểm SEO 66 là có chủ ý: các trang cần đăng nhập bị `robots.txt` chặn lập chỉ mục, nên mục duy nhất không đạt là "Page is blocked from indexing".
+- **Tổng quan lớp** được đo bằng tài khoản sinh viên, chưa đo bằng tài khoản giảng viên.
+- **Chi tiết Run** được đo trên một Run STEP ("Bước chuẩn"). Run TRACKING chưa đo trên bản triển khai.
+- Trên bản triển khai chỉ đo chế độ Desktop. Điểm điện thoại giả lập ở phần trên (thấp nhất là 78 ở Run TRACKING) đo ở máy và **chưa** đo lại trên bản triển khai.
+- Trang So sánh không nằm trong ba màn hình của M1 nên chưa đo trên bản triển khai. Kết quả đo ở máy nằm ở phần trên.
